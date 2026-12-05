@@ -163,6 +163,30 @@
       width:10em
     }
 
+    .item_price_btn_row{
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      margin-left: 20px;
+      margin-right: 20px;
+      align-items: center;
+    }
+
+    .item_price_btn_row .btn_blue {
+      padding: 6px;
+    }
+
+    .item_price_btn_row h3 {
+      margin: 0px;
+      color: darkcyan;
+    }
+
+    .item_desc {
+      text-align: center;
+      margin-left: 4px;
+      margin-right: 4px;
+    }
 
     textarea {
       background-color: #E3EEFC;
@@ -215,10 +239,6 @@
       flex-direction: row;
       align-items: center;
       justify-content: center;
-    }
-
-    .items_noslider .btn_blue {
-      display: none;
     }
 
     .scoutname_shoppingcart {
@@ -311,7 +331,7 @@
       position: relative;
     }
 
-    .center_items > h2, .center_items > h3 {
+    .center_items h2 {
       margin-top: 8px;
       margin-bottom: 2px;
     }
@@ -2210,13 +2230,13 @@
             dynamic_html_items += 
             `<div class='${item_class}' id='itemdiv_${n}' onclick='select_item(this)'>
               <div class='center_items'>
-                <span class='itemimg'>
                 <img class='w-100 rounded' src='${url_split[0]}=w480 ' id='img_${i}' data-target='#form_modal ' alt=' '>
-                </span>
                 <h2 class=''>${store_items[i][1]}</h2>
-                <h3>Cost: $${store_items[i][3]}</h3>
-                <p style='text-align: center;'>${store_items[i][2]}</p>
-                <button type='button' class='btn btn_blue' id='btn_${n}' data-target='#form_modal'>Select Item</button>
+                <p class='item_desc'>${store_items[i][2]}</p>
+              </div>
+              <div class='item_price_btn_row'>
+                  <h3>$${store_items[i][3]}</h3>
+                  <button type='button' class='btn btn_blue' id='btn_${n}' data-target='#form_modal'>Select</button>
               </div>
             </div>
             <div id='v_bar' class='v_bar justify-content-center'></div>`;
